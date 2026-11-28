@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:whatsapp_messenger/common/extension/custome_theme_extension.dart';
+import '../../../common/widgets/custom_elevated_button.dart';
+import '../widgets/languaje_button.dart';
+import '../widgets/privacy_and_terms.dart';
+
+//pantalla que verá el usuario cuando abra la aplicación por primera vez.
 
 class WelcomePage extends StatelessWidget {
   const WelcomePage({super.key});
@@ -6,15 +12,23 @@ class WelcomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF111B21),
+      //estamos utilizando Scaffold para establecer el fondo y el contenido de nuestra pantalla de bienvenida.
       body: Column(
         children: [
+          //permite agregar varios widgets dentro de un widget que admite múltiples hijos.
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 50),
-              child: Image.asset(
-                'assets/images/circle.png',
-                color: const Color(0xFF00A884),
+            child: Align(
+              //widget hijo
+              alignment: Alignment.bottomCenter,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 50,
+                  vertical: 10,
+                ),
+                child: Image.asset(
+                  'assets/images/circle.png',
+                  color: context.theme.circleImageColor,
+                ),
               ),
             ),
           ),
@@ -25,90 +39,16 @@ class WelcomePage extends StatelessWidget {
                 const Text(
                   'Welcome to WhatsApp',
                   style: TextStyle(
-                    fontSize: 22,
+                    fontSize: 22, //controla el grosor
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
                   ),
                 ),
-                Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
-                  child: RichText(
-                    textAlign: TextAlign.center,
-                    text: const TextSpan(
-                      text: 'Read our ',
-                      style: TextStyle(
-                        color: Color(0xFF8696A0),
-                        height: 1.5,
-                      ),
-                      children: [
-                        TextSpan(
-                          text: 'Privacy Policy',
-                          style: TextStyle(
-                            color: Color(0xFF53BDEB),
-                          ),
-                        ),
-                        TextSpan(
-                          text: '. Tap "Agree and continue" to accept the ',
-                        ),
-                        TextSpan(
-                          text: 'Terms of Services',
-                          style: TextStyle(
-                            color: Color(0xFF53BDEB),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  height: 42,
-                  width: MediaQuery.of(context).size.width - 100,
-                  child: ElevatedButton(
-                    onPressed: () {},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF00A884),
-                      foregroundColor: const Color(0xFF111B21),
-                      splashFactory: NoSplash.splashFactory,
-                      elevation: 0,
-                      shadowColor: Colors.transparent,
-                    ),
-                    child: const Text('AGREE AND CONTINUE'),
-                  ),
-                ),
+                const PrivacyAndTerms(), //se llama a PrivacyAndTerms en lugar de scribir
+                CustomElevatedButton(
+                    onPressed: () {}, text: 'AGREE AND CONTINUE'),
                 const SizedBox(height: 50),
-                Material(
-                  color: const Color(0xFF182229),
-                  borderRadius: BorderRadius.circular(20),
-                  child: InkWell(
-                    onTap: () {},
-                    borderRadius: BorderRadius.circular(20),
-                    splashFactory: NoSplash.splashFactory,
-                    highlightColor: const Color(0xFF09141A),
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            Icons.language,
-                            color: Color(0xFF00A884),
-                          ),
-                          const SizedBox(width: 10),
-                          const Text(
-                            'English',
-                            style: TextStyle(color: Color(0xFF00A884)),
-                          ),
-                          const SizedBox(width: 10),
-                          const Icon(
-                            Icons.keyboard_arrow_down,
-                            color: Color(0xFF00A884),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
+                const LanguageButton(),
               ],
             ),
           ),
