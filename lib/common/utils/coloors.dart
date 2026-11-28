@@ -14,4 +14,6 @@ class Coloors {
 
   static const Color backgrounDark = Color(0xFF111B21);
   static const Color backgrounLight = Color(0xFFFFFFFF);
+
+  static const Color greyBackground = Color(0xFF202C33);
 }
