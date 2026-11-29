@@ -13,7 +13,9 @@ class CustomTextField extends StatelessWidget {
       this.prefixText,
       this.onTap,
       this.suffixIcon,
-      this.onChanged});
+      this.onChanged,
+      this.fontsize,
+      this.autoFocus});
 
   final TextEditingController? controller;
   final String? hintText;
@@ -24,6 +26,8 @@ class CustomTextField extends StatelessWidget {
   final VoidCallback? onTap;
   final Widget? suffixIcon;
   final Function(String)? onChanged;
+  final double? fontsize;
+  final bool? autoFocus;
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +38,8 @@ class CustomTextField extends StatelessWidget {
       textAlign: textAlign ?? TextAlign.center,
       keyboardType: readOnly == null ? keyboardType : null,
       onChanged: onChanged,
+      style: TextStyle(fontSize: fontsize),
+      autofocus: autoFocus ?? false,
       decoration: InputDecoration(
         isDense: true,
         prefixText: prefixText,
