@@ -1,44 +1,57 @@
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:whatsapp_messenger/common/extension/custome_theme_extension.dart';
 import 'package:whatsapp_messenger/common/helper/show_alert_dialog.dart';
 import 'package:whatsapp_messenger/common/utils/coloors.dart';
 import 'package:whatsapp_messenger/common/widgets/custom_elevated_button.dart';
 import 'package:whatsapp_messenger/common/widgets/custom_icon_button.dart';
+import 'package:whatsapp_messenger/feature/auth/controller/auth_controller.dart';
 import 'package:whatsapp_messenger/feature/auth/widgets/custom_text_field.dart';
 
-class LoginPage extends StatefulWidget {
+class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
 
   @override
-  State<LoginPage> createState() => _LoginPageState();
+  ConsumerState<LoginPage> createState() => _LoginPageState();
 }
 
-class _LoginPageState extends State<LoginPage> {
+class _LoginPageState extends ConsumerState<LoginPage> {
   late TextEditingController countryNameController;
   late TextEditingController countryCodeController;
   late TextEditingController countryNumberController;
 
   sendCodeToPhone() {
-    final phone = countryNumberController.text;
-    final name = countryNameController.text;
+    final phoneNumber = countryNumberController.text.trim();
+    final countryName = countryNameController.text;
+    final countryCode = countryCodeController.text;
 
-    if (phone.isEmpty) {
+    if (phoneNumber.isEmpty) {
       return showAlertDialog(
-          context: context, message: 'Please enter your phone number');
+        context: context,
+        message: 'Please enter your phone number',
+      );
     }
 
-    if (phone.length < 9) {
+    if (phoneNumber.length < 9) {
       return showAlertDialog(
-          context: context,
-          message:
-              "The phone number you entered is too short for the country: $name.\n\nInclude your area code if you haven't");
-    } else if (phone.length > 10) {
+        context: context,
+        message:
+            "The phone number you entered is too short for the country: $countryName.\n\nInclude your area code if you haven't",
+      );
+    } else if (phoneNumber.length > 10) {
       return showAlertDialog(
-          context: context,
-          message:
-              'The phone number you entered is too long for the country: $name');
+        context: context,
+        message:
+            'The phone number you entered is too long for the country: $countryName',
+      );
     }
+
+    // Request a verification code
+    ref.read(authControllerProvider).sendSmsCode(
+          context: context,
+          phoneNumber: '+$countryCode$phoneNumber',
+        );
   }
 
   showCoutryCodePicker() {
@@ -73,7 +86,7 @@ class _LoginPageState extends State<LoginPage> {
       ),
       onSelect: (country) {
         countryNameController.text = country.name;
-        countryCodeController.text = country.countryCode;
+        countryCodeController.text = country.phoneCode;
       },
     );
   }
@@ -98,19 +111,20 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-          elevation: 0,
-          title: Text(
-            'Enter your phone number',
-            style: TextStyle(color: context.theme.authAppbarTextColor),
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        elevation: 0,
+        title: Text(
+          'Enter your phone number',
+          style: TextStyle(color: context.theme.authAppbarTextColor),
+        ),
+        centerTitle: true,
+        actions: [
+          CustomIconButton(
+            onTap: () {},
+            icon: Icons.more_vert,
           ),
-          centerTitle: true,
-          actions: [
-            CustomIconButton(
-              onTap: () {},
-              icon: Icons.more_vert,
-            ),
-          ]),
+        ],
+      ),
       body: Column(
         children: [
           Padding(
@@ -183,7 +197,7 @@ class _LoginPageState extends State<LoginPage> {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       floatingActionButton: CustomElevatedButton(
         onPressed: sendCodeToPhone,
-        text: 'NET',
+        text: 'NEXT',
         buttonWidht: 90,
       ),
     );

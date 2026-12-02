@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "974344861285",
+    "project_id": "whatsapp-messengr-eba00",
+    "storage_bucket": "whatsapp-messengr-eba00.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:974344861285:android:d5d86b6d593b3aa4dc788c",
+        "android_client_info": {
+          "package_name": "com.example.whatsapp_messenger"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD9aKVCzAuUR5xvuCFrZ1KRpRJQDyU97gY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
