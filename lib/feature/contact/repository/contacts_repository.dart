@@ -73,6 +73,7 @@ class ContactsRepository {
                 uid: '',
                 profileImageUrl: '',
                 active: false,
+                lastSeen: 0,
                 phoneNumber: rawPhoneNumber,
                 groupId: [],
               ),
