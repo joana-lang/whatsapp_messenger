@@ -15,6 +15,14 @@ class ContactsRepository {
 
   ContactsRepository({required this.firestore});
 
+  String _normalizeToLast10Digits(String rawPhone) {
+    final digitsOnly = rawPhone.replaceAll(RegExp(r'\D'), '');
+    if (digitsOnly.length >= 10) {
+      return digitsOnly.substring(digitsOnly.length - 10);
+    }
+    return digitsOnly;
+  }
+
   Future<List<List<UserModel>>> getAllContacts() async {
     List<UserModel> firebaseContacts = [];
     List<UserModel> phoneContacts = [];
@@ -26,15 +34,32 @@ class ContactsRepository {
           withProperties: true,
         );
 
+        debugPrint('=== DEBUG CONTACTOS ===');
+        for (var doc in userCollection.docs) {
+          final rawDocPhone = (doc.data()['phoneNumber'] ?? '').toString();
+          debugPrint(
+            'Firestore doc ${doc.id}: "$rawDocPhone" -> norm: "${_normalizeToLast10Digits(rawDocPhone)}"',
+          );
+        }
+        for (var c in allContactsInThePhone) {
+          final phones = c.phones.map((p) => p.number).toList();
+          final norms = phones.map(_normalizeToLast10Digits).toList();
+          debugPrint('Phone "${c.displayName}": $phones -> norm: $norms');
+        }
+
         for (var contact in allContactsInThePhone) {
           if (contact.phones.isEmpty) continue;
 
-          final phoneNumber = contact.phones.first.number.replaceAll(' ', '');
+          final rawPhoneNumber = contact.phones.first.number.trim();
+          final contactLast10 = _normalizeToLast10Digits(rawPhoneNumber);
           bool isContactFound = false;
 
           for (var firebaseContactData in userCollection.docs) {
             var firebaseContact = UserModel.fromMap(firebaseContactData.data());
-            if (phoneNumber == firebaseContact.phoneNumber) {
+            final firebaseLast10 =
+                _normalizeToLast10Digits(firebaseContact.phoneNumber);
+
+            if (contactLast10.isNotEmpty && contactLast10 == firebaseLast10) {
               firebaseContacts.add(firebaseContact);
               isContactFound = true;
               break;
@@ -48,7 +73,7 @@ class ContactsRepository {
                 uid: '',
                 profileImageUrl: '',
                 active: false,
-                phoneNumber: phoneNumber,
+                phoneNumber: rawPhoneNumber,
                 groupId: [],
               ),
             );

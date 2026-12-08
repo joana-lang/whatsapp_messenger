@@ -32,8 +32,8 @@ class UserModel {
       uid: map['uid'] ?? '',
       profileImageUrl: map['profileImageUrl'] ?? '',
       active: map['active'] ?? false,
-      phoneNumber: map[' phoneNumber'] ?? '',
-      groupId: List<String>.from(map['groupId']),
+      phoneNumber: map['phoneNumber'] ?? '',
+      groupId: List<String>.from(map['groupId'] ?? []),
     );
   }
 }
