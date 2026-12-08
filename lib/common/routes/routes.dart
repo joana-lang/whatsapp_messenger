@@ -4,6 +4,7 @@ import 'package:whatsapp_messenger/feature/auth/pages/login_page.dart';
 import 'package:whatsapp_messenger/feature/auth/pages/user_info_page.dart';
 import 'package:whatsapp_messenger/feature/auth/pages/verification_page.dart';
 import 'package:whatsapp_messenger/feature/chat/pages/chat_page.dart';
+import 'package:whatsapp_messenger/feature/chat/pages/profile_page.dart';
 import 'package:whatsapp_messenger/feature/contact/pages/contact_page.dart';
 import 'package:whatsapp_messenger/feature/home/pages/home_page.dart';
 import 'package:whatsapp_messenger/feature/welcome/pages/welcome_page.dart';
@@ -16,6 +17,7 @@ class Routes {
   static const String home = 'home';
   static const String contact = 'contact';
   static const String chat = 'chat';
+  static const String profile = 'prfile';
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -54,6 +56,11 @@ class Routes {
         final UserModel user = settings.arguments as UserModel;
         return MaterialPageRoute(
           builder: (context) => ChatPage(user: user),
+        );
+      case profile:
+        final UserModel user = settings.arguments as UserModel;
+        return MaterialPageRoute(
+          builder: (context) => ProfilePage(user: user),
         );
       default:
         return MaterialPageRoute(

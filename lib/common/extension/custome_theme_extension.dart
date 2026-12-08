@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../utils/coloors.dart';
 
-//Describir colores para luego usarlos en nuestro widget
+// Describir colores para luego usarlos en nuestro widget
 
 extension ExtendedTheme on BuildContext {
   CustomeThemeExtension get theme {
@@ -20,6 +20,7 @@ class CustomeThemeExtension extends ThemeExtension<CustomeThemeExtension> {
     authAppbarTextColor: Coloors.greenLight,
     photoIconBgColor: Color(0xFFF0F2F3),
     photoIconColor: Color(0xFF9DAAB3),
+    profilePageBg: Color(0xFFF7F8FA),
   );
 
   static const darktMode = CustomeThemeExtension(
@@ -31,6 +32,7 @@ class CustomeThemeExtension extends ThemeExtension<CustomeThemeExtension> {
     authAppbarTextColor: Color(0xFFE9EDEF),
     photoIconBgColor: Color(0xFF283339),
     photoIconColor: Color(0xFF61717B),
+    profilePageBg: Color(0xFF0B141A),
   );
 
   final Color? circleImageColor;
@@ -41,16 +43,18 @@ class CustomeThemeExtension extends ThemeExtension<CustomeThemeExtension> {
   final Color? authAppbarTextColor;
   final Color? photoIconBgColor;
   final Color? photoIconColor;
+  final Color? profilePageBg;
 
   const CustomeThemeExtension({
     this.circleImageColor,
     this.greyColor,
     this.blueColor,
-    this.langBtnBgColor, //Fondo de los botones de idioma.
-    this.langBtnHighlightColor, //Color de resaltado de los botones de idioma.
+    this.langBtnBgColor, // Fondo de los botones de idioma.
+    this.langBtnHighlightColor, // Color de resaltado de los botones de idioma.
     this.authAppbarTextColor,
     this.photoIconBgColor,
     this.photoIconColor,
+    this.profilePageBg,
   });
 
   @override
@@ -60,21 +64,22 @@ class CustomeThemeExtension extends ThemeExtension<CustomeThemeExtension> {
     Color? blueColor,
     Color? langBtnBgColor,
     Color? langBtnHighlightColor,
-    Color? autAppbarTextColor,
+    Color? authAppbarTextColor,
     Color? photoIconBgColor,
     Color? photoIconColor,
+    Color? profilePageBg,
   }) {
     return CustomeThemeExtension(
-      circleImageColor: circleImageColor ??
-          this.circleImageColor, //Si recibimos un nuevo color, utilizamos ese color, Si no recibimos uno, conservamos el color que ya tenía el tema.
+      circleImageColor: circleImageColor ?? this.circleImageColor,
       greyColor: greyColor ?? this.greyColor,
       blueColor: blueColor ?? this.blueColor,
       langBtnBgColor: langBtnBgColor ?? this.langBtnBgColor,
-      authAppbarTextColor: autAppbarTextColor ?? this.authAppbarTextColor,
-      photoIconBgColor: photoIconBgColor ?? this.photoIconBgColor,
-      photoIconColor: photoIconColor ?? this.photoIconColor,
       langBtnHighlightColor:
           langBtnHighlightColor ?? this.langBtnHighlightColor,
+      authAppbarTextColor: authAppbarTextColor ?? this.authAppbarTextColor,
+      photoIconBgColor: photoIconBgColor ?? this.photoIconBgColor,
+      photoIconColor: photoIconColor ?? this.photoIconColor,
+      profilePageBg: profilePageBg ?? this.profilePageBg,
     );
   }
 
@@ -87,12 +92,13 @@ class CustomeThemeExtension extends ThemeExtension<CustomeThemeExtension> {
       blueColor: Color.lerp(blueColor, other.blueColor, t),
       greyColor: Color.lerp(greyColor, other.greyColor, t),
       langBtnBgColor: Color.lerp(langBtnBgColor, other.langBtnBgColor, t),
-      photoIconBgColor: Color.lerp(photoIconBgColor, other.photoIconBgColor, t),
-      photoIconColor: Color.lerp(photoIconColor, other.photoIconColor, t),
-      authAppbarTextColor:
-          Color.lerp(authAppbarTextColor, other.authAppbarTextColor, t),
       langBtnHighlightColor:
           Color.lerp(langBtnHighlightColor, other.langBtnHighlightColor, t),
+      authAppbarTextColor:
+          Color.lerp(authAppbarTextColor, other.authAppbarTextColor, t),
+      photoIconBgColor: Color.lerp(photoIconBgColor, other.photoIconBgColor, t),
+      photoIconColor: Color.lerp(photoIconColor, other.photoIconColor, t),
+      profilePageBg: Color.lerp(profilePageBg, other.profilePageBg, t),
     );
   }
 }
